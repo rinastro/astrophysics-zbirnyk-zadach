@@ -31,7 +31,7 @@ h1,h2,h3{margin:0;font-family:var(--zaholovky);font-style:italic;font-weight:700
 .hero h1{margin:8px 0 0;font-size:2.5rem;line-height:1.2}
 .hero h1 em{display:block;margin-top:8px;font-size:1.375rem;font-weight:400;line-height:1.4;color:var(--zelenyi)}
 .lead{margin:24px 0 0;max-width:70ch}
-.page{padding:0 32px 72px}
+.page{max-width:864px;padding:0 32px 72px}
 .toc{columns:2;column-gap:32px;margin:0 0 48px}
 .toc a{display:block;break-inside:avoid;padding:7px 0;font-size:.875rem;line-height:1.5;text-decoration:none}
 .toc a:hover{text-decoration:underline;text-decoration-color:var(--pidkr);background:none;color:inherit}
@@ -93,12 +93,18 @@ footer{margin-top:48px;font-size:.8125rem}
 .tools .up.show{visibility:visible}
 @media (min-width:1000px){.tools{right:24px;bottom:24px}}
 @media (max-width:640px){.hero{padding:40px 16px 32px}.page{padding:0 16px 80px}.hero h1{font-size:1.75rem}.hero h1 em{font-size:1.125rem}.toc{columns:auto}.toc a{padding:10px 0}.card{padding:24px 20px}.card h2{font-size:1.375rem;gap:8px}.card h3{font-size:1.125rem}.callout,.q{padding:16px}table{display:block;overflow-x:auto;font-size:.875rem}.rys svg.shyrokyi{min-width:480px;max-width:none}}
+.toc a[aria-current]{font-weight:600;color:var(--zelenyi)}
+.zmist{position:fixed;left:16px;bottom:16px;z-index:26;min-height:48px;padding:0 16px;border:0;border-radius:8px;background:var(--olyva);color:var(--na-rozh);font:600 1rem var(--shryft);cursor:pointer;box-shadow:0 2px 8px rgba(41,35,37,.16)}
+.zmist:hover{background:var(--rozh)}
+[data-nav="prykhovana"] .toc{position:fixed;inset:0 auto 0 0;z-index:25;width:min(340px,100vw);margin:0;padding:24px 24px 88px;columns:auto;overflow:auto;overscroll-behavior:contain;background:var(--kartka);color:var(--tekst);box-shadow:0 0 32px rgba(41,35,37,.18);visibility:hidden}
+[data-nav="prykhovana"] .toc.vidkryto{visibility:visible}
+@media (min-width:1100px){.zmist{left:24px;top:24px;bottom:auto}[data-nav="prykhovana"] .toc{padding:96px 24px 24px}}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @page{size:A4;margin:20mm}
-@media print{:root,:root[data-tema="temna"]{--tlo:#fff;--kartka:#fff;--tekst:#000;--na-rozh:#000;--zelenyi:#4E5C3A;--akcent:#A8325F;--zalyvka:#DFE3CE;--svitla:#fff;--liniia:#bbb}html{font-size:11pt!important}.hero{padding:0 0 8mm}.page{padding:0}.tools,.toc,.skip{display:none}.card{padding:0;margin:0 0 10mm;box-shadow:none}.callout{border:.5pt solid #999;padding:3mm 4mm}.callout.remember{background:#F1CFDD;-webkit-print-color-adjust:exact;print-color-adjust:exact}.q{padding:3mm 4mm}.q,.formula,tr,svg,figure,.callout.remember,.callout.warn,.callout.fact{break-inside:avoid}details{break-inside:avoid}h2,h3,dt{break-after:avoid}.katex-display,.rys{overflow:visible}details{border:0}summary{padding:0;font-weight:600}summary::after{display:none}details>div{padding:0}a{text-decoration:none}}
+@media print{:root,:root[data-tema="temna"]{--tlo:#fff;--kartka:#fff;--tekst:#000;--na-rozh:#000;--zelenyi:#4E5C3A;--akcent:#A8325F;--zalyvka:#DFE3CE;--svitla:#fff;--liniia:#bbb}html{font-size:11pt!important}.hero{padding:0 0 8mm}.page{padding:0}.tools,.toc,.zmist,.skip{display:none!important}.card{padding:0;margin:0 0 10mm;box-shadow:none}.callout{border:.5pt solid #999;padding:3mm 4mm}.callout.remember{background:#F1CFDD;-webkit-print-color-adjust:exact;print-color-adjust:exact}.q{padding:3mm 4mm}.q,.formula,tr,svg,figure,.callout.remember,.callout.warn,.callout.fact{break-inside:avoid}details{break-inside:avoid}h2,h3,dt{break-after:avoid}.katex-display,.rys{overflow:visible}details{border:0}summary{padding:0;font-weight:600}summary::after{display:none}details>div{padding:0}a{text-decoration:none}}
 </style>
 </head>
-<body>
+<body data-nav="prykhovana">
 <a class="skip" href="#main">До змісту</a>
 <header class="hero"><div class="hero-in">
 <span class="eyebrow">Фізика, Підготовка до НМТ, Заняття 3</span>
@@ -1455,6 +1461,26 @@ footer{margin-top:48px;font-size:.8125rem}
     if(b&&b.width>=560) s.classList.add('shyrokyi');
     s.parentNode.insertBefore(d,s); d.appendChild(s);
   });
+  if(toc.isConnected){
+    var links=[].slice.call(toc.querySelectorAll('a')), rozdily=links.map(function(a){return document.getElementById(a.hash.slice(1))});
+    var potochnyi=function(){
+      var n=-1; rozdily.forEach(function(r,i){if(r.getBoundingClientRect().top<innerHeight*.3) n=i});
+      if(innerHeight+scrollY>=document.documentElement.scrollHeight-4) n=links.length-1;
+      links.forEach(function(a,i){if(i===n) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current')});
+    };
+    addEventListener('scroll',potochnyi,{passive:true}); potochnyi();
+    if(document.body.dataset.nav==='prykhovana'){
+      var zk=document.createElement('button'); zk.type='button'; zk.className='zmist'; toc.id='zmist'; zk.setAttribute('aria-controls','zmist');
+      var panel=function(v){toc.classList.toggle('vidkryto',v); zk.setAttribute('aria-expanded',v); zk.textContent=v?'Закрити':'Зміст';
+        var c=toc.querySelector('[aria-current]'); if(v&&c) toc.scrollTop=c.offsetTop-toc.clientHeight/2};
+      var vidkryto=function(){return toc.classList.contains('vidkryto')};
+      panel(false); toc.parentNode.insertBefore(zk,toc);
+      zk.onclick=function(){panel(!vidkryto())};
+      toc.addEventListener('click',function(e){if(e.target.closest('a')&&innerWidth<1100) panel(false)});
+      document.addEventListener('click',function(e){if(vidkryto()&&innerWidth<1500&&!e.target.closest('.toc,.zmist')) panel(false)});
+      document.addEventListener('keydown',function(e){if(e.key==='Escape'&&vidkryto()){panel(false);zk.focus()}});
+    }
+  }
   var up=document.querySelector('.tools .up');
   addEventListener('scroll',function(){up.classList.toggle('show',scrollY>400)},{passive:true});
   up.onclick=function(){scrollTo({top:0,behavior:'auto'})};
