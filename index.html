@@ -273,7 +273,10 @@ span.knopka:not(.holovna-knopka){cursor:default}
 .element table{width:100%;max-width:14cm;border-collapse:collapse;line-height:1.45}
 .element th,.element td{padding:2mm;border-top:1px solid var(--liniia);text-align:center;vertical-align:middle}
 /* широка таблиця прокручується всередині картки, формули в ній не рвуться */
-.element table:has(thead){display:block;overflow-x:auto}
+.element table:has(thead){display:block;overflow-x:auto;font-size:14px}
+.element table:has(thead) :is(th,td){padding:2mm 1mm}
+.element table:has(thead) tbody th{padding-left:0}
+@media (max-width:359px){.element table:has(thead){font-size:12px}.element table:has(thead) mark{padding:2px}}
 .element td .katex{white-space:nowrap}
 .element tr:first-child > *{border-top:0}
 .element thead + tbody tr:first-child > *{border-top:1px solid var(--liniia)}
@@ -289,7 +292,10 @@ span.knopka:not(.holovna-knopka){cursor:default}
 /* формули: близько 2 мм вільного місця навколо */
 .katex{font-size:1.08em}
 :not(.katex-display) > .katex{margin:0 .5mm}
-.katex-display{margin:0;padding:2mm;overflow-x:auto;overflow-y:hidden}
+.katex-display{margin:0;padding:2mm 0;overflow-x:auto;overflow-y:hidden}
+/* довга формула переноситься після знака =, ⇒ чи ≈, а не ховається за край */
+.katex-display > .katex{white-space:normal}
+.katex-display > .katex .base{margin:3px 0}
 
 /* складність і розв’язок */
 .rivni{display:inline-flex;gap:4px;flex:none;color:var(--zelenyi)}
@@ -439,7 +445,6 @@ dialog.velyke .element h3 + .propys{font-size:20px}
   .element .shapka .mitka,.zadacha.element .shapka .mitka{padding:0;background:none}
   .katex{font-size:1em}
   .katex-display{padding:1mm 0;overflow:visible}
-  .katex-display > .katex{white-space:normal}   /* довга формула переноситься, а не обрізається */
   .element table:has(thead){display:table;font-size:9.5pt}
   .element td .katex{white-space:normal}
   .rivni i{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -2076,7 +2081,7 @@ dialog.velyke .element h3 + .propys{font-size:20px}
     '.shp-arkush table{display:block;overflow-x:auto}',
     '.shp-arkush th,.shp-arkush td{padding:2mm;border-top:1px solid rgba(41,35,37,.18);text-align:center;vertical-align:middle}',
     '.shp-arkush thead th{border-top:0;font-weight:600}',
-    '.shp-arkush .katex{font-size:1.08em}.shp-arkush .katex-display{margin:0;padding:2mm;overflow-x:auto;overflow-y:hidden}',
+    '.shp-arkush .katex{font-size:1.08em}.shp-arkush .katex-display{margin:0;padding:2mm 0;overflow-x:auto;overflow-y:hidden}.shp-arkush .katex-display>.katex{white-space:normal}.shp-arkush .katex-display>.katex .base{margin:3px 0}',
     '.shp-arkush mark{background:#F1CFDD;color:#292325;border-radius:4px;padding:2px 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}',
     '.shp-arkush mark:has(.mfrac){display:inline-block;padding:4px 6px}',
     '.shp-arkush mark:has(.katex-display){display:block;padding:4px}',
@@ -2090,7 +2095,7 @@ dialog.velyke .element h3 + .propys{font-size:20px}
     '  .shp-arkush .shp-k-tilo h3,.shp-arkush .shp-k-tilo p,.shp-arkush .shp-k-tilo ul,.shp-arkush .shp-k-tilo ol,.shp-arkush .shp-k-tilo table{margin-bottom:2.5mm}',
     '  .shp-arkush .shp-k-tilo h3+.shp-propys{margin-top:-1.5mm}',
     '  .shp-arkush .shp-k-tilo li{margin-bottom:1mm}',
-    '  .shp-arkush .katex-display{padding:1mm 0;overflow:visible}.shp-arkush .katex-display>.katex{white-space:normal}',
+    '  .shp-arkush .katex-display{padding:1mm 0;overflow:visible}',
     '  .shp-arkush table{display:table}',
     '  .shp-arkush mark{background:#e8e8e8;-webkit-print-color-adjust:exact;print-color-adjust:exact}',
     '  .shp-arkush.z-propuskamy mark{background:#000!important}',
