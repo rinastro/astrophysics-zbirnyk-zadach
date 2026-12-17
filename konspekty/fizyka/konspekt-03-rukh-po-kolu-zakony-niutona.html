@@ -102,11 +102,19 @@ footer{margin-top:48px;font-size:.8125rem}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @page{size:A4;margin:20mm}
 @media print{:root,:root[data-tema="temna"]{--tlo:#fff;--kartka:#fff;--tekst:#000;--na-rozh:#000;--zelenyi:#4E5C3A;--akcent:#A8325F;--zalyvka:#DFE3CE;--svitla:#fff;--liniia:#bbb}html{font-size:11pt!important}.hero{padding:0 0 8mm}.page{padding:0}.tools,.toc,.zmist,.skip{display:none!important}.card{padding:0;margin:0 0 10mm;box-shadow:none}.callout{border:.5pt solid #999;padding:3mm 4mm}.callout.remember{background:#F1CFDD;-webkit-print-color-adjust:exact;print-color-adjust:exact}.q{padding:3mm 4mm}.q,.formula,tr,svg,figure,.callout.remember,.callout.warn,.callout.fact{break-inside:avoid}details{break-inside:avoid}h2,h3,dt{break-after:avoid}.katex-display,.rys{overflow:visible}details{border:0}summary{padding:0;font-weight:600}summary::after{display:none}details>div{padding:0}a{text-decoration:none}}
+.do-sadu{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid var(--olyva);border-radius:8px;text-decoration:none}
+.do-sadu:hover{border-color:var(--rozh)}
+.hero .do-sadu{margin-bottom:32px}
+footer .do-sadu{font-size:1rem}
+footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+@media (max-width:640px){footer{flex-direction:column;align-items:flex-start;padding-right:64px}}
+@media print{.do-sadu{display:none}}
 </style>
 </head>
 <body data-nav="prykhovana">
 <a class="skip" href="#main">До змісту</a>
 <header class="hero"><div class="hero-in">
+<a class="do-sadu" href="../../index.html#/konspekty">← До саду</a>
 <span class="eyebrow">Фізика, Підготовка до НМТ, Заняття 3</span>
 <h1>Рух по колу і закони Ньютона <em>сила змінює швидкість</em></h1>
 <p class="lead">Швидкість тіла змінюється лише тоді, коли на нього діє нескомпенсована сила — неважливо, чи змінюється модуль швидкості, чи тільки її напрям. Рух по колу — найяскравіший приклад: модуль швидкості сталий, а прискорення й рівнодійна весь час напрямлені до центра.</p>
@@ -1436,7 +1444,7 @@ footer{margin-top:48px;font-size:.8125rem}
 <div class="callout warn"><b>Зверни увагу</b>У розв'язаному прикладі 4 до теми 5 (удар по м'ячу) збірник подає 250 Н, але правильний результат обчислення — $\approx 560$ Н (див. розділ 14). У ключі відповідей цієї задачі немає, тому розбіжність стосується лише прикладу.</div>
 </section>
 
-<footer>© Дарина Проволовська, 2026</footer>
+<footer><a class="do-sadu" href="../../index.html#/konspekty">← До саду</a><span>© Дарина Проволовська, 2026</span></footer>
 </main>
 <div class="tools" aria-label="Інструменти">
 <button type="button" class="size" title="Розмір шрифту" aria-label="Збільшити шрифт">A+</button>
