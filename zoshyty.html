@@ -3,13 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Зошити до уроку · Астрофізичний сад</title>
+<title>Зошити до уроку, Астрофізичний сад</title>
 <meta name="description" content="Генератор охайних горизонтальних аркушів А5 у зелену клітинку 5 мм для уроків фізики й астрономії: задача, розбір, НМТ, олімпіада, формульний листок, рефлексія, лабораторна, спостереження неба.">
-<meta name="theme-color" content="#1a2416">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232c3a24'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23f4efe1'/%3E%3Cellipse cx='16' cy='16' rx='12' ry='5' fill='none' stroke='%23f4efe1' stroke-width='1.6' transform='rotate(-25 16 16)'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#F2EFE2">
+<script>
+  /* та сама тема, що й у саду */
+  try { if (localStorage.getItem('tema') === 'temna') document.documentElement.dataset.tema = 'temna'; } catch (e) {}
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%238B9864'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23292325'/%3E%3Cellipse cx='16' cy='16' rx='12' ry='5' fill='none' stroke='%23292325' stroke-width='1.6' transform='rotate(-25 16 16)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Onest:wght@400;500;600;700&family=Sofia+Sans+Extra+Condensed:wght@700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@1,400;1,700&family=Montserrat:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 
 <!--
@@ -29,96 +33,100 @@
 
 <style>
 :root{
-  --lis-900:#1a2416; --lis-700:#2c3a24; --lis-500:#4b5b37; --lis-300:#8a9863;
-  --vershky:#f4efe1;
-  --rozhevyi:#fbe6ee; --rozhevyi-2:#f1cfdc; --rozhevyi-3:#c97c98;
-  --shavlia:#e9eddb; --shavlia-2:#d5ddbb;
-  --chornylo:#2a2325;
-  --drukovani:"Sofia Sans Extra Condensed","Oswald","Arial Narrow",sans-serif;
-  --propys:"Great Vibes","Marck Script",cursive;
-  --tekst:"Onest","Segoe UI",system-ui,sans-serif;
-  --pole:clamp(16px,3vw,36px);
+  /* сторінка генератора */
+  --tlo:#F2EFE2; --kartka:#FFFFFF; --text:#292325; --olyva:#8B9864; --zelenyi:#4E5C3A;
+  --rozh:#F1CFDD; --pidkreslennia:#C9688E; --na-rozh:#292325;
+  --liniia:rgba(41,35,37,.14);
+  --tin:0 1px 2px rgba(41,35,37,.06),0 4px 16px rgba(41,35,37,.06);
+  --v1:8px; --v2:16px; --v3:24px; --v4:32px; --v5:48px;
+  --pole:32px; --vkartky:20px; --radius:8px;
+
+  /* шрифти: і для сторінки, і для аркушів */
+  --tekst:"Montserrat",sans-serif;        /* основний текст */
+  --zaholovky:"Lora",Georgia,serif;       /* заголовки: жирний курсив */
+  --propys:"Lora",Georgia,serif;          /* підзаголовки: звичайний курсив */
+
+  /* кольори аркушів зошита */
+  --rozhevyi:#fbe6ee;
+}
+:root[data-tema="temna"]{
+  --tlo:#1B2415; --kartka:#26301D; --text:#F2EFE2; --zelenyi:#9AA774;
+  --liniia:rgba(242,239,226,.18);
+  --tin:0 1px 2px rgba(0,0,0,.2),0 4px 16px rgba(0,0,0,.18);
 }
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;min-height:100vh;background:var(--lis-900);color:var(--vershky);font:400 .95rem/1.5 var(--tekst);-webkit-font-smoothing:antialiased}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background:radial-gradient(90% 60% at 80% 0%,rgba(138,152,99,.28),transparent 60%),radial-gradient(70% 50% at 0% 100%,rgba(75,91,55,.35),transparent 60%)}
-a{color:inherit}
+body{margin:0;min-height:100vh;background:var(--tlo);color:var(--text);font:400 16px/1.6 var(--tekst);-webkit-font-smoothing:antialiased}
+.v-sadu body{min-height:0}
 button,input,select,textarea{font:inherit;color:inherit}
-:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:4px}
-.propys{font-family:var(--propys);font-weight:400}
+:focus-visible{outline:2px solid var(--zelenyi);outline-offset:2px;border-radius:4px}
 .lyshe-chytachu{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* ───── шапка сторінки генератора ───── */
-.verkh{max-width:1500px;margin:0 auto;padding:1.4rem var(--pole) .6rem}
-.nazad{display:inline-block;font-size:.9rem;text-underline-offset:.25em;margin-bottom:1rem}
-.verkh h1{margin:0;font-family:var(--drukovani);font-weight:800;text-transform:uppercase;font-size:clamp(3.4rem,10vw,7rem);line-height:.84}
-.verkh .propys{margin:-.15em 0 0 .25em;font-size:clamp(2rem,5vw,3.6rem);line-height:1}
-.verkh p.opys{max-width:60ch;margin:.8rem 0 0;opacity:.9}
+.verkh{max-width:1500px;margin:0 auto;padding:var(--v4) var(--pole) var(--v2)}
+.verkh-ryad{display:flex;align-items:center;justify-content:space-between;gap:var(--v2);margin-bottom:var(--v3)}
+.nazad{color:inherit;text-decoration:underline;text-decoration-color:var(--pidkreslennia);text-decoration-thickness:2px;text-underline-offset:4px;border-radius:2px}
+.nazad:hover{background:var(--rozh);color:var(--na-rozh)}
+.verkh h1{margin:0;font:italic 700 40px/1.2 var(--zaholovky)}
+.verkh .propys{margin:var(--v1) 0 0;font:italic 400 18px/1.4 var(--propys);color:var(--zelenyi)}
+.verkh p.opys{max-width:70ch;margin:var(--v3) 0 0}
 .v-sadu .verkh{display:none}
 
 /* ───── робоча область ───── */
-.robocha{max-width:1500px;margin:0 auto;padding:1rem var(--pole) 3rem;display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:1.4rem;align-items:start}
-.panel{position:sticky;top:.8rem;max-height:calc(100vh - 1.6rem);overflow:auto;scrollbar-width:thin;display:grid;gap:.9rem;padding-right:.2rem}
-.vikno{background:var(--rozhevyi);color:var(--chornylo);border-radius:16px;box-shadow:0 22px 44px -24px rgba(10,16,8,.85),0 2px 0 rgba(255,255,255,.5) inset}
-.vikno.sh{background:var(--shavlia)}
-.vikno > summary,.vikno-shapka{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.6rem .9rem .5rem;border-bottom:1px solid rgba(42,35,37,.14);font-size:.8rem;cursor:pointer;list-style:none}
+.robocha{max-width:1500px;margin:0 auto;padding:var(--v3) var(--pole) var(--v5);display:grid;grid-template-columns:minmax(320px,400px) minmax(0,1fr);gap:var(--v4);align-items:start}
+.v-sadu .robocha{padding-top:0}
+.panel{display:grid;gap:var(--v2);min-width:0}
+html:not(.v-sadu) .panel{position:sticky;top:var(--v2);max-height:calc(100vh - 32px);overflow:auto;scrollbar-width:thin;margin:-4px -12px;padding:4px 12px 16px}
+.vikno{background:var(--kartka);color:var(--text);border-radius:var(--radius);box-shadow:var(--tin)}
+.vikno > summary{display:flex;align-items:center;justify-content:space-between;gap:var(--v2);min-height:56px;padding:var(--v1) var(--vkartky);cursor:pointer;list-style:none;border-radius:var(--radius)}
 .vikno > summary::-webkit-details-marker{display:none}
-.vikno > summary b{font-family:var(--drukovani);font-weight:800;font-size:1.35rem;text-transform:uppercase;letter-spacing:.01em}
-.vikno > summary::after{content:"−";font-size:1.1rem;opacity:.6}
+.vikno > summary b{font:italic 700 20px/1.3 var(--zaholovky)}
+.vikno > summary::after{content:"−";font-size:20px;line-height:1;color:var(--zelenyi)}
 .vikno:not([open]) > summary::after{content:"+"}
-.vikno:not([open]) > summary{border-bottom:0}
-.znaky{display:inline-flex;align-items:center;gap:.3em;font-size:9px;flex:none}
-.znaky i{display:block;width:1em;height:1em;border-radius:50%;border:.14em solid currentColor}
-.znaky i:first-child{background:currentColor}
-.znaky i:last-child{width:3.4em}
-.vikno .tilo{padding:.8rem .9rem .9rem;display:grid;gap:.6rem}
-.pole{display:grid;gap:.2rem;font-size:.84rem}
-.pole input[type=text],.pole input[type=date],.pole input[type=number],.pole select,.pole textarea{width:100%;padding:.42rem .55rem;border-radius:8px;border:1px solid rgba(42,35,37,.3);background:#fffdfb;color:var(--chornylo);font-size:.92rem}
-.pole textarea{min-height:5.5rem;resize:vertical}
-.ryad{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
-.povzunok{display:grid;gap:.1rem;font-size:.84rem}
-.povzunok .r{display:flex;justify-content:space-between}
-.povzunok output{font-weight:700;font-variant-numeric:tabular-nums}
-input[type=range]{width:100%;accent-color:var(--lis-500)}
-.prapor{display:flex;align-items:center;gap:.5rem;font-size:.86rem}
-.prapor input{width:1rem;height:1rem;accent-color:var(--lis-500)}
-.prymitka{font-size:.78rem;opacity:.75;margin:0}
-.knopka{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;cursor:pointer;text-decoration:none;font-size:.84rem;font-weight:500;line-height:1.2;padding:.45rem .85rem;border-radius:999px;border:1px solid var(--chornylo);background:transparent;color:var(--chornylo)}
-.knopka:hover,.knopka[aria-pressed="true"]{background:var(--chornylo);color:var(--rozhevyi)}
-.knopka.holovna{background:var(--lis-500);border-color:var(--lis-500);color:#fff}
-.knopka.holovna:hover{background:var(--lis-700)}
-.typy{display:grid;grid-template-columns:1fr 1fr;gap:.4rem}
-.typy .knopka{justify-content:flex-start;border-radius:10px;padding:.5rem .6rem;text-align:left}
-.typy .knopka span{font-size:1.05rem;width:1.3rem;text-align:center}
-.nabory{display:flex;flex-wrap:wrap;gap:.35rem}
-.portret-prev{display:grid;grid-template-columns:5.4rem 1fr;gap:.7rem;align-items:center}
-.portret-prev .min{width:5.4rem;aspect-ratio:210/148;border-radius:6px;background:#fff center/contain no-repeat;border:1px solid rgba(42,35,37,.2)}
-.portret-prev p{margin:0;font-size:.82rem}
+.vikno > summary:hover b{background:var(--rozh);color:var(--na-rozh)}
+.vikno .tilo{padding:var(--v1) var(--vkartky) var(--vkartky);display:grid;gap:var(--v2)}
+.pole{display:grid;gap:4px;align-content:end;font-size:14px;line-height:1.4;min-width:0}
+.pole input[type=text],.pole input[type=date],.pole select{width:100%;min-width:0;min-height:44px;padding:8px 12px;border-radius:var(--radius);border:1px solid var(--olyva);background:var(--kartka);font-size:16px}
+.ryad{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--v2)}
+.povzunok{display:grid;gap:4px;font-size:14px;line-height:1.4}
+.povzunok .r{display:flex;justify-content:space-between;gap:var(--v1)}
+.povzunok output{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{width:100%;height:28px;margin:0;accent-color:var(--olyva)}
+.prapor{display:flex;align-items:center;gap:12px;min-height:32px;font-size:14px;line-height:1.4}
+.prapor input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--olyva)}
+.prymitka{margin:0;font-size:13px;line-height:1.5;color:var(--zelenyi)}
+.knopka{display:inline-flex;align-items:center;justify-content:center;gap:var(--v1);min-height:44px;padding:8px 14px;cursor:pointer;text-align:center;font-size:14px;line-height:1.3;border-radius:var(--radius);border:1px solid var(--olyva);background:transparent;color:inherit}
+.knopka:hover,.knopka:focus-within:hover{background:var(--rozh);border-color:var(--rozh);color:var(--na-rozh)}
+.knopka.holovna{background:var(--olyva);color:var(--na-rozh)}
+.knopka.holovna:hover{background:var(--rozh)}
+.typy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--v1)}
+.typy .knopka{justify-content:flex-start;text-align:left;padding:8px 12px}
+.nabory{display:flex;flex-wrap:wrap;gap:var(--v1)}
+.portret-prev{display:grid;grid-template-columns:96px minmax(0,1fr);gap:var(--v2);align-items:center}
+.portret-prev .min{width:96px;aspect-ratio:210/148;border-radius:4px;background:#fff center/contain no-repeat;border:1px solid var(--liniia)}
+.portret-prev p{margin:0;font-size:13px;line-height:1.5}
+
+/* ───── банк задач ───── */
+.bank{display:grid;gap:12px;counter-reset:z}
+.bank-pole{display:grid;grid-template-columns:20px minmax(0,1fr) 44px;gap:var(--v1);align-items:start}
+.bank-pole::before{counter-increment:z;content:counter(z);padding-top:10px;font-weight:600;color:var(--zelenyi)}
+.bank-pole textarea,.storinka-umovy textarea{display:block;width:100%;min-height:72px;resize:vertical;padding:10px 12px;border-radius:var(--radius);border:1px solid var(--olyva);background:var(--kartka);color:var(--text);font-size:16px;line-height:1.5}
+.bank-pole button,.storinka-dii button{cursor:pointer;width:44px;height:44px;border:0;border-radius:var(--radius);background:transparent;line-height:1}
+.bank-pole button:hover,.storinka-dii button:hover{background:var(--rozh);color:var(--na-rozh)}
 
 /* ───── перегляд ───── */
-.perehliad{display:grid;gap:1.3rem;min-width:0}
-.perehliad-zag{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem;font-size:.9rem}
-.perehliad-zag .knopka{color:var(--vershky);border-color:rgba(244,239,225,.6)}
-.perehliad-zag .knopka:hover{background:var(--vershky);color:var(--lis-700)}
-.porozhno{padding:2rem;border:1px dashed rgba(244,239,225,.4);border-radius:16px;text-align:center;opacity:.85}
-.storinka{display:grid;gap:.4rem}
-.storinka-dii{display:flex;align-items:center;gap:.35rem;font-size:.82rem}
-.storinka-dii .nazva{margin-right:auto;opacity:.85}
-.storinka-dii button{cursor:pointer;width:2rem;height:2rem;border-radius:50%;border:1px solid rgba(244,239,225,.45);background:transparent;color:var(--vershky);font-size:.95rem;line-height:1}
-.storinka-dii button:hover{background:var(--vershky);color:var(--lis-700)}
-.bank{display:grid;gap:.5rem;counter-reset:z}
-.bank-pole{position:relative;display:grid;grid-template-columns:auto 1fr auto;gap:.4rem;align-items:start}
-.bank-pole::before{counter-increment:z;content:counter(z);display:grid;place-items:center;width:1.6rem;height:1.6rem;margin-top:.3rem;border-radius:50%;background:var(--lis-500);color:#fff;font-weight:700;font-size:.8rem}
-.bank-pole textarea{width:100%;min-height:3.6rem;resize:vertical;padding:.42rem .55rem;border-radius:8px;border:1px solid rgba(42,35,37,.3);background:#fffdfb;color:var(--chornylo);font-size:.88rem;line-height:1.4}
-.bank-pole button{cursor:pointer;width:1.8rem;height:1.8rem;margin-top:.2rem;border-radius:50%;border:1px solid rgba(42,35,37,.35);background:transparent;color:var(--chornylo)}
-.bank-pole button:hover{background:var(--chornylo);color:var(--rozhevyi)}
-.storinka-umovy{display:grid;gap:.4rem;padding:.6rem .7rem;border-radius:12px;background:rgba(244,239,225,.08);border:1px solid rgba(244,239,225,.18)}
-.storinka-umovy label{display:grid;gap:.2rem;font-size:.8rem;opacity:.95}
-.storinka-umovy textarea{width:100%;min-height:2.6rem;resize:vertical;padding:.4rem .55rem;border-radius:8px;border:1px solid rgba(244,239,225,.35);background:rgba(255,255,255,.95);color:var(--chornylo);font-size:.88rem;line-height:1.4}
-.kadr{position:relative;overflow:hidden;border-radius:4px;box-shadow:0 24px 50px -22px rgba(0,0,0,.8)}
+.perehliad{display:grid;gap:var(--v4);min-width:0}
+main.perehliad{gap:var(--v3)}
+.perehliad-zag{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--v1) var(--v2)}
+.perehliad-zag > span:last-child{gap:var(--v1)!important}
+.porozhno{padding:var(--v5) var(--v3);border-radius:var(--radius);background:var(--kartka);box-shadow:var(--tin);text-align:center}
+.storinka{display:grid;gap:var(--v1);min-width:0}
+.storinka-dii{display:flex;align-items:center}
+.storinka-dii .nazva{margin-right:auto;font-size:14px;color:var(--zelenyi)}
+.storinka-umovy{display:grid;gap:var(--v2);margin-top:var(--v1)}
+.storinka-umovy label{display:grid;gap:4px;font-size:14px;line-height:1.4}
+.kadr{position:relative;overflow:hidden;border-radius:4px;box-shadow:var(--tin)}
 
 /* ───── АРКУШ А5 (усе в міліметрах) ───── */
 .arkush{position:absolute;left:0;top:0;width:210mm;height:148mm;background:#fff;overflow:hidden;transform-origin:0 0;
@@ -136,7 +144,7 @@ input[type=range]{width:100%;accent-color:var(--lis-500)}
 .bk-bila .bk-mitka{background:#e9eddb;top:-2.3mm}
 .bk-tekst-umovy{position:absolute;inset:3.2mm 3.2mm 2.5mm;font-size:3.4mm;line-height:1.45;color:#24301e;overflow:hidden;white-space:pre-wrap}
 .bk-ruzh{background:var(--rozhevyi);border:.35mm solid #e7b8c9;box-shadow:inset 0 0 0 1mm rgba(255,255,255,.55)}
-.bk-ruzh .bk-skrypt{position:absolute;left:3mm;top:.4mm;font:400 6mm/1 var(--propys);color:#a4506f}
+.bk-ruzh .bk-skrypt{position:absolute;left:3mm;top:1.2mm;font:italic 400 4mm/1.1 var(--propys);color:#a4506f}
 .bk-ruzh .bk-zirka{position:absolute;right:2.6mm;top:1.4mm;font-size:3.4mm;color:#c97c98}
 .bk-vidp{background:#fff;border:.5mm solid #c97c98}
 .bk-vidp .bk-vidp-l{position:absolute;left:2.5mm;top:50%;transform:translateY(-50%);font:700 3.4mm/1 var(--tekst);color:#a4506f}
@@ -151,8 +159,8 @@ input[type=range]{width:100%;accent-color:var(--lis-500)}
 /* шапка аркуша */
 .a-shapka{position:absolute;display:flex;align-items:flex-end;justify-content:space-between;gap:4mm}
 .a-shapka .zl{flex:1;display:flex;align-items:baseline;gap:2.5mm;min-width:0;overflow:hidden;white-space:nowrap}
-.a-shapka .typ{flex:none;font:800 7.2mm/0.9 var(--drukovani);text-transform:uppercase;letter-spacing:.01em;color:#2f4a26}
-.a-shapka .tema{font:400 5.4mm/1 var(--propys);color:#a4506f;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.a-shapka .typ{flex:none;font:italic 700 6mm/1 var(--zaholovky);letter-spacing:.01em;color:#2f4a26}
+.a-shapka .tema{font:italic 400 4mm/1.25 var(--propys);color:#a4506f;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .a-shapka .pr{display:flex;gap:3mm;font-size:2.6mm;color:#55704a;flex:none}
 .a-shapka .pr span{display:inline-flex;align-items:flex-end;gap:1mm;white-space:nowrap}
 .a-shapka .pr i{display:inline-block;min-width:16mm;border-bottom:.3mm solid #8ca57c;font-style:normal;font-weight:600;color:#2f4a26;padding:0 .5mm;line-height:1.2}
@@ -175,8 +183,8 @@ input[type=range]{width:100%;accent-color:var(--lis-500)}
 .tabl td.o{text-align:center;color:#55704a;font-size:2.8mm}
 .oblozhka{position:absolute;display:flex;flex-direction:column;justify-content:center}
 .oblozhka .ob-mala{font:600 3mm/1 var(--tekst);letter-spacing:.2em;text-transform:uppercase;color:#6f8a60}
-.oblozhka .ob-velyka{font:800 26mm/.82 var(--drukovani);text-transform:uppercase;color:#2f4a26;margin-top:3mm}
-.oblozhka .ob-propys{font:400 12mm/1 var(--propys);color:#a4506f;margin:-1mm 0 0 2mm}
+.oblozhka .ob-velyka{font:italic 700 22mm/1 var(--zaholovky);color:#2f4a26;margin-top:3mm}
+.oblozhka .ob-propys{font:italic 400 8mm/1.1 var(--propys);color:#a4506f;margin:1.5mm 0 0 .5mm}
 .oblozhka .ob-tema{margin-top:5mm;font:600 4mm/1.3 var(--tekst);color:#2f4a26;max-width:110mm}
 .oblozhka .ob-polia{margin-top:7mm;display:grid;gap:3mm;font-size:3.2mm;color:#55704a;width:95mm}
 .oblozhka .ob-polia span{display:flex;gap:2mm;align-items:flex-end}
@@ -184,15 +192,17 @@ input[type=range]{width:100%;accent-color:var(--lis-500)}
 
 /* ───── телефон ───── */
 @media (max-width:900px){
-  .robocha{grid-template-columns:1fr}
-  .panel{position:static;max-height:none;overflow:visible}
+  :root{--pole:16px}
+  .robocha{grid-template-columns:minmax(0,1fr)}
+  html:not(.v-sadu) .panel{position:static;max-height:none;overflow:visible;margin:0;padding:0}
+  .verkh h1{font-size:28px}
 }
 
 /* ───── друк ───── */
 @media print{
   body{background:#fff!important}
-  body::before,.verkh,.panel,.perehliad-zag,.storinka-dii,.storinka-umovy,.porozhno{display:none!important}
-  .robocha{display:block;padding:0;max-width:none}
+  .verkh,.panel,.perehliad-zag,.storinka-dii,.storinka-umovy,.porozhno{display:none!important}
+  .robocha{display:block;padding:0!important;max-width:none}
   .perehliad{display:block}
   .storinka{display:block;margin:0}
   .kadr{width:210mm!important;height:148mm!important;box-shadow:none;border-radius:0;overflow:hidden;break-inside:avoid}
@@ -204,7 +214,7 @@ input[type=range]{width:100%;accent-color:var(--lis-500)}
 <body>
 
 <header class="verkh">
-  <a class="nazad" href="index.html#/generator">← До саду</a>
+  <div class="verkh-ryad"><a class="nazad" href="index.html#/">← До саду</a><button class="knopka" type="button" id="tema-saitu">Темна тема</button></div>
   <h1>Зошити</h1>
   <p class="propys">аркуші до уроку</p>
   <p class="opys">Горизонтальні аркуші А5 у зелену клітинку 5 мм: задача, розбір, НМТ, олімпіада, формульний листок, рефлексія та інші. Усе, що змінюєш, одразу видно на аркушах.</p>
@@ -216,7 +226,7 @@ input[type=range]{width:100%;accent-color:var(--lis-500)}
   <aside class="panel" aria-label="Налаштування зошита">
 
     <details class="vikno" open>
-      <summary><b>Тема</b><span class="znaky" aria-hidden="true"><i></i><i></i><i></i></span></summary>
+      <summary><b>Тема</b></summary>
       <div class="tilo">
         <label class="pole">Тема за програмою
           <select id="tema"></select></label>
@@ -239,8 +249,8 @@ input[type=range]{width:100%;accent-color:var(--lis-500)}
       </div>
     </details>
 
-    <details class="vikno sh" open>
-      <summary><b>Аркуші</b><span class="znaky" aria-hidden="true"><i></i><i></i><i></i></span></summary>
+    <details class="vikno" open>
+      <summary><b>Аркуші</b></summary>
       <div class="tilo">
         <p class="prymitka">Натисни — аркуш додасться до зошита.</p>
         <div class="typy" id="typy"></div>
@@ -256,7 +266,7 @@ input[type=range]{width:100%;accent-color:var(--lis-500)}
     </details>
 
     <details class="vikno" open>
-      <summary><b>Поля й клітинка</b><span class="znaky" aria-hidden="true"><i></i><i></i><i></i></span></summary>
+      <summary><b>Поля й клітинка</b></summary>
       <div class="tilo">
         <div class="ryad">
           <label class="povzunok"><span class="r"><span>Зверху</span><output id="pv-t"></output></span><input id="p-t" type="range" min="4" max="25" step="1" value="9"></label>
@@ -290,8 +300,8 @@ input[type=range]{width:100%;accent-color:var(--lis-500)}
       </div>
     </details>
 
-    <details class="vikno sh" open>
-      <summary><b>Фон-портрет</b><span class="znaky" aria-hidden="true"><i></i><i></i><i></i></span></summary>
+    <details class="vikno" open>
+      <summary><b>Фон-портрет</b></summary>
       <div class="tilo">
         <label class="prapor"><input id="fon-on" type="checkbox" checked> Показувати фон</label>
         <label class="povzunok"><span class="r"><span>Прозорість</span><output id="fv-o"></output></span><input id="fon-o" type="range" min="4" max="60" step="1" value="13"></label>
@@ -306,7 +316,7 @@ input[type=range]{width:100%;accent-color:var(--lis-500)}
     </details>
 
     <details class="vikno" open>
-      <summary><b>Підписи</b><span class="znaky" aria-hidden="true"><i></i><i></i><i></i></span></summary>
+      <summary><b>Підписи</b></summary>
       <div class="tilo">
         <label class="pole">Учень / учениця<input id="uchen" type="text" placeholder="залиш порожнім — буде лінія"></label>
         <div class="ryad">
@@ -318,8 +328,8 @@ input[type=range]{width:100%;accent-color:var(--lis-500)}
       </div>
     </details>
 
-    <details class="vikno sh" open>
-      <summary><b>Банк задач</b><span class="znaky" aria-hidden="true"><i></i><i></i><i></i></span></summary>
+    <details class="vikno" open>
+      <summary><b>Банк задач</b></summary>
       <div class="tilo">
         <p class="prymitka">Кожне поле — окрема задача. Натисни «Розкласти» — і кожна задача ляже на свій аркуш. Умову будь-якого аркуша можна також змінити просто під ним.</p>
         <div id="bank" class="bank"></div>
@@ -338,8 +348,8 @@ input[type=range]{width:100%;accent-color:var(--lis-500)}
       </div>
     </details>
 
-    <details class="vikno sh">
-      <summary><b>Вміст аркушів</b><span class="znaky" aria-hidden="true"><i></i><i></i><i></i></span></summary>
+    <details class="vikno">
+      <summary><b>Вміст аркушів</b></summary>
       <div class="tilo">
         <label class="povzunok"><span class="r"><span>Висота місця для умови</span><output id="uv-h"></output></span><input id="umova-h" type="range" min="3" max="10" step="1" value="5"></label>
         <div class="ryad">
@@ -360,7 +370,7 @@ input[type=range]{width:100%;accent-color:var(--lis-500)}
     </details>
 
     <details class="vikno" open>
-      <summary><b>Друк</b><span class="znaky" aria-hidden="true"><i></i><i></i><i></i></span></summary>
+      <summary><b>Друк</b></summary>
       <div class="tilo">
         <label class="pole">Формат паперу
           <select id="druk-format">
@@ -403,9 +413,9 @@ input[type=range]{width:100%;accent-color:var(--lis-500)}
   var PORTRETY = {
     mekhanika:   { nazva: 'Механіка й оптика', opys: 'Зелений портрет у навушниках — фон механіки, коливань і оптики.' },
     molekuly:    { nazva: 'Молекулярна фізика', opys: 'Постеризований зелений портрет — фон молекулярної фізики й термодинаміки.' },
-    maxwell:     { nazva: 'Максвелл · електрика', opys: 'Завантаж портрет Максвелла — він стане зеленою тінню. Поки що — силові лінії поля.' },
-    einstein:    { nazva: 'Ейнштейн · атом і відносність', opys: 'Завантаж портрет Ейнштейна (режим «тінь») — поки що атом і орбіти.' },
-    schrodinger: { nazva: 'Шредінгер · кванти', opys: 'Завантаж портрет Шредінгера — поки що хвильова функція.' },
+    maxwell:     { nazva: 'Максвелл, електрика', opys: 'Завантаж портрет Максвелла — він стане зеленою тінню. Поки що — силові лінії поля.' },
+    einstein:    { nazva: 'Ейнштейн, атом і відносність', opys: 'Завантаж портрет Ейнштейна (режим «тінь») — поки що атом і орбіти.' },
+    schrodinger: { nazva: 'Шредінгер, кванти', opys: 'Завантаж портрет Шредінгера — поки що хвильова функція.' },
     zori:        { nazva: 'Астрономія', opys: 'Зоряна карта з сузір’ями. Можна завантажити своє фото неба чи обсерваторії.' }
   };
   function svgUrl(s) { return 'url("data:image/svg+xml,' + encodeURIComponent(s) + '")'; }
@@ -588,7 +598,7 @@ input[type=range]{width:100%;accent-color:var(--lis-500)}
     var typy = $('#typy');
     TYPY.forEach(function (t) {
       var b = document.createElement('button'); b.type = 'button'; b.className = 'knopka'; b.dataset.typ = t[0];
-      b.innerHTML = '<span aria-hidden="true">' + t[1] + '</span>' + tekst(t[2]);
+      b.textContent = t[2];
       typy.appendChild(b);
     });
   })();
@@ -647,9 +657,9 @@ input[type=range]{width:100%;accent-color:var(--lis-500)}
     s += '<circle cx="50" cy="50" r="30.7" fill="none" stroke="#8ca57c" stroke-width=".35" stroke-dasharray="1.4 1.2"/>';
     s += '<circle cx="50" cy="50" r="15.3" fill="none" stroke="#8ca57c" stroke-width=".35" stroke-dasharray="1.4 1.2"/>';
     s += '<path d="M50 7V93M7 50H93" stroke="#b9cbab" stroke-width=".3"/><circle cx="50" cy="50" r=".9" fill="#a4506f"/>';
-    s += '<g font-family="Onest,sans-serif" font-size="4" fill="#2f4a26" font-weight="700" text-anchor="middle">' +
+    s += '<g font-family="Montserrat,sans-serif" font-size="4" fill="#2f4a26" font-weight="700" text-anchor="middle">' +
       '<text x="50" y="2.8">Пн</text><text x="50" y="100">Пд</text><text x="1.6" y="51.4" text-anchor="start">Сх</text><text x="98.4" y="51.4" text-anchor="end">Зх</text></g>';
-    s += '<g font-family="Onest,sans-serif" font-size="2.6" fill="#6f8a60"><text x="51" y="19.8">30°</text><text x="51" y="35.2">60°</text><text x="51.6" y="48.6">зеніт</text></g></svg>';
+    s += '<g font-family="Montserrat,sans-serif" font-size="2.6" fill="#6f8a60"><text x="51" y="19.8">30°</text><text x="51" y="35.2">60°</text><text x="51.6" y="48.6">зеніт</text></g></svg>';
     return s;
   }
 
@@ -858,7 +868,7 @@ input[type=range]{width:100%;accent-color:var(--lis-500)}
     zberihaty('zoshyt-stan', z); zberihaty('zoshyt-storinky', storinky);
     ['t', 'b', 'l', 'r'].forEach(function (k) { $('#pv-' + k).textContent = z['p-' + k] + ' мм'; });
     $('#fv-o').textContent = z['fon-o'] + ' %'; $('#fv-s').textContent = z['fon-s'] + ' %';
-    $('#uv-h').textContent = z['umova-h'] + ' кл. · ' + (z['umova-h'] * 5) + ' мм';
+    $('#uv-h').textContent = z['umova-h'] + ' кл., ' + (z['umova-h'] * 5) + ' мм';
     var t = TEMY[z.tema] || {}, slot = t.portret || 'zori', P = PORTRETY[slot];
     $('#portret-min').style.backgroundImage = portretUrl(slot);
     $('#portret-opys').innerHTML = '<b>' + tekst(P.nazva) + '</b><br>' + tekst(chytaty('zoshyt-portret-' + slot) ? 'Твій завантажений фон.' : P.opys);
@@ -871,7 +881,7 @@ input[type=range]{width:100%;accent-color:var(--lis-500)}
     perehliad.innerHTML = storinky.map(function (sto, i) {
       var typ = sto.typ;
       return '<section class="storinka" aria-label="Аркуш ' + (i + 1) + ': ' + tekst(NAZVY[typ]) + '">' +
-        '<div class="storinka-dii"><span class="nazva">' + (i + 1) + ' · ' + tekst(NAZVY[typ]) + '</span>' +
+        '<div class="storinka-dii"><span class="nazva">' + (i + 1) + '. ' + tekst(NAZVY[typ]) + '</span>' +
         '<button type="button" data-dia="vgoru" data-i="' + i + '" title="Вище" aria-label="Перемістити вище">↑</button>' +
         '<button type="button" data-dia="vnyz" data-i="' + i + '" title="Нижче" aria-label="Перемістити нижче">↓</button>' +
         '<button type="button" data-dia="kopiia" data-i="' + i + '" title="Дублювати" aria-label="Дублювати аркуш">⧉</button>' +
@@ -1000,11 +1010,23 @@ input[type=range]{width:100%;accent-color:var(--lis-500)}
   /* ── вбудовування в сад: висота рамки ── */
   function povidomytyVysotu() {
     if (window.self === window.top) return;
-    var h = document.documentElement.scrollHeight;
+    var h = Math.ceil(document.body.getBoundingClientRect().height);   // висота вмісту, а не самої рамки
     try { window.parent.postMessage({ typ: 'zoshyt-vysota', h: h }, '*'); } catch (e) {}
   }
   window.addEventListener('resize', function () { masshtab(); povidomytyVysotu(); });
   window.addEventListener('message', function (e) { if (e.data && e.data.typ === 'zoshyt-druk') drukuvaty(); });
+
+  /* ── світла й темна тема: спільна із садом ── */
+  function tema(temna) {
+    if (temna) document.documentElement.dataset.tema = 'temna'; else delete document.documentElement.dataset.tema;
+    $('#tema-saitu').textContent = temna ? 'Світла тема' : 'Темна тема';
+  }
+  tema(document.documentElement.dataset.tema === 'temna');
+  $('#tema-saitu').addEventListener('click', function () {
+    var temna = document.documentElement.dataset.tema !== 'temna';
+    tema(temna); zberihaty('tema', temna ? 'temna' : 'svitla');
+  });
+  window.addEventListener('storage', function (e) { if (e.key === 'tema') tema(e.newValue === 'temna'); });
 
   onovyty();
   window.zoshytFormuly = function () { formuly(perehliad); povidomytyVysotu(); };
